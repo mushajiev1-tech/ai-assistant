@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
+main{max-width:520px;margin:auto;padding:24px 18px}
+header{padding:18px 0 28px}
+.logo{font-size:14px;color:#64748b}
+h1{font-size:34px;margin:12px 0}
+.subtitle{color:#64748b;line-height:1.5}
+.hero{background:#172033;color:white;padding:25px;border-radius:22px;margin:12px 0 25px}
+.hero h2{font-size:25px;margin:0 0 12px}
+.hero p{line-height:1.5;color:#dbe4f0}
+h2.section{font-size:22px;margin:28px 0 14px}
+.card{background:white;border:1px solid #e5e9f0;border-radius:18px;padding:20px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{color:#64748b;line-height:1.5}
+.price{font-size:25px;font-weight:bold;margin:16px 0}
+button{border:0;border-radius:12px;background:#2563eb;color:white;padding:14px 18px;font-size:16px;font-weight:bold;width:100%}
+input,select,textarea{width:100%;padding:14px;margin:8px 0 14px;border:1px solid #d9e0ea;border-radius:10px;font-size:16px;background:white}
+label{font-size:14px;font-weight:bold}
+footer{text-align:center;color:#94a3b8;font-size:13px;padding:25px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">✦ AI ASSISTANT</div>
+<h1>Твой личный помощник по ИИ</h1>
+<p class="subtitle">Научись использовать ChatGPT для работы, бизнеса и повседневных задач.</p>
+</header>
+
+<section class="hero">
+<h2>Открой возможности искусственного интеллекта</h2>
+<p>Помогу разобраться с ChatGPT с нуля, настроить его под твои задачи и научиться получать полезные результаты.</p>
+</section>
+
+<h2 class="section">Подписки и услуги</h2>
+
+<div class="card">
+<h3>ChatGPT Go</h3>
+<p>Помощь с настройкой и использованием ChatGPT.</p>
+<div class="price">1 290 ₽</div>
+<button onclick="choose('ChatGPT Go')">Выбрать Go</button>
+</div>
+
+<div class="card">
+<h3>ChatGPT Plus</h3>
+<p>Помощь с настройкой и знакомство с расширенными возможностями ChatGPT.</p>
+<div class="price">2 990 ₽</div>
+<button onclick="choose('ChatGPT Plus')">Выбрать Plus</button>
+</div>
+
+<div class="card">
+<h3>Обучение с нуля</h3>
+<p>Научу правильно формулировать запросы и применять ИИ в жизни и работе.</p>
+<button onclick="choose('Обучение с нуля')">Выбрать обучение</button>
+</div>
+
+<div class="card">
+<h3>Персональная настройка</h3>
+<p>Настроим ChatGPT под твои цели, профессию и задачи.</p>
+<button onclick="choose('Персональная настройка')">Выбрать настройку</button>
+</div>
+
+<div class="card">
+<h3>Промпты и баннеры</h3>
+<p>Готовые запросы и помощь в создании рекламных материалов.</p>
+<button onclick="choose('Промпты и баннеры')">Выбрать услугу</button>
+</div>
+
+<h2 class="section" id="order">Оставить заявку</h2>
+<div class="card">
+<form onsubmit="sendOrder(event)">
+<label>Твоё имя</label>
+<input id="name" required placeholder="Как тебя зовут?">
+<label>Твой Telegram</label>
+<input id="telegram" placeholder="@username">
+<label>Выбери услугу</label>
+<select id="service">
+<option>ChatGPT Go</option>
+<option>ChatGPT Plus</option>
+<option>Обучение с нуля</option>
+<option>Персональная настройка</option>
+<option>Промпты и баннеры</option>
+</select>
+<label>Комментарий (необязательно)</label>
+<textarea id="message" rows="3" placeholder="Что тебя интересует?"></textarea>
+<button type="submit">Подготовить заявку</button>
+</form>
+<p id="notice" style="font-size:13px"></p>
+</div>
+
+<footer>AI Assistant · Помощь в освоении искусственного интеллекта</footer>
+</main>
+<script>
+function choose(service){
+document.getElementById('service').value=service;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function sendOrder(event){
+event.preventDefault();
+document.getElementById('notice').textContent=
+'Форма готова. Отправку заявок в Telegram подключим следующим шагом.';
+}
+</script>
+</body>
+</html>
