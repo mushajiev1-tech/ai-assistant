@@ -96,10 +96,19 @@ const server = http.createServer(async (req, res) => {
 
       if (/^\/start(@\S+)?(\s|$)/i.test(command)) {
         await sendTelegram(
-          chatId,
-          "Приветствуем тебя! 👋\n\nМы поможем тебе разобраться в возможностях ChatGPT, подключить подходящую подписку и научиться использовать ИИ с пользой для себя.\n\nНачни знакомство с AI Assistant! 🚀"
-        );
-      }
+  chatId,
+  "Приветствуем тебя! 👋\n\nМы поможем тебе разобраться в возможностях ChatGPT, подключить подходящую подписку и научиться использовать ИИ с пользой для себя.",
+  {
+    inline_keyboard: [
+      [
+        {
+          text: "🌐 Открыть AI Assistant",
+          url: "https://mushajiev1-tech.github.io/ai-assistant/"
+        }
+      ]
+    ]
+  }
+);
 
       res.writeHead(200, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ success: true }));
