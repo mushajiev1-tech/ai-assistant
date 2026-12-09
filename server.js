@@ -8,7 +8,35 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type"
 };
 
-async function sendTelegram(chatId, text) {
+async function sendTelegram(chatId, text, replyMarkup = null) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+
+  if (!token) throw new Error("Telegram token missing");
+
+  const payload = {
+    chat_id: chatId,
+    text
+  };
+
+  if (replyMarkup) {
+    payload.reply_markup = replyMarkup;
+  }
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${token}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok) {
+    throw new Error("Telegram delivery failed");
+  }
+}
   const token = process.env.TELEGRAM_BOT_TOKEN;
 
   if (!token) throw new Error("Telegram token missing");
