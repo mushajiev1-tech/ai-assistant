@@ -62,7 +62,7 @@ const server = http.createServer(async (req, res) => {
 
     const data = JSON.parse(body);
 
-    if (data.message) {
+    if (data.message && typeof data.message === "object" && data.message.chat) {
       const chatId = data.message.chat.id;
       const command = String(data.message.text || "").trim();
 
